@@ -1,23 +1,141 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowDown, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Brand } from "@/components/brand";
+import { ContactSection } from "@/components/contact-section";
+import { LocationSection } from "@/components/location-section";
+import { PropertyDetails } from "@/components/property-details";
+import { PropertyGallery } from "@/components/property-gallery";
+import { ShareButton } from "@/components/share-button";
+import { SiteHeader } from "@/components/site-header";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "TESTANDO TESTANDO TESTANDO | Site Midas" },
+      {
+        name: "description",
+        content:
+          "Cobertura à venda no Condomínio Viver Midas, em Copacabana, Rio de Janeiro. 5 quartos, 3 suítes e 324 m².",
+      },
+      { property: "og:title", content: "TESTANDO TESTANDO TESTANDO | Site Midas" },
+      {
+        property: "og:description",
+        content:
+          "Cobertura à venda no Condomínio Viver Midas, em Copacabana, Rio de Janeiro. 5 quartos, 3 suítes e 324 m².",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <SiteHeader />
+      <main>
+        <section id="inicio" className="scroll-mt-20 overflow-hidden">
+          <div className="mx-auto max-w-[1320px] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16 xl:py-20">
+            <div className="grid items-center gap-10 lg:grid-cols-[minmax(340px,0.78fr)_minmax(0,1.22fr)] lg:gap-12 xl:gap-16">
+              <div className="order-2 lg:order-1">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+                  Testando
+                </p>
+                <h1 className="mt-4 max-w-xl text-4xl font-extrabold leading-[1.04] tracking-[-0.05em] text-foreground sm:text-5xl xl:text-[3.35rem]">
+                  TESTANDO TESTANDO TESTANDO
+                </h1>
+                <p className="mt-6 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
+                  Cobertura à venda no Lançamento Condomínio Viver Midas em Rio de Janeiro, RJ —
+                  Copacabana — 5 quartos — 324 m².
+                </p>
+
+                <div className="mt-8 border-l-2 border-primary pl-5">
+                  <p className="text-xs font-medium text-muted-foreground">Unidades a partir de</p>
+                  <p className="mt-1 text-2xl font-extrabold tracking-[-0.035em] text-foreground sm:text-3xl">
+                    R$ 25.000.000,00
+                  </p>
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <a
+                    href="#contato"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-xs font-extrabold uppercase tracking-[0.08em] text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    Solicitar contato
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </a>
+                  <ShareButton />
+                </div>
+
+                <a
+                  href="#informacoes"
+                  className="mt-8 inline-flex items-center gap-2 rounded-sm text-xs font-semibold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                >
+                  Conhecer o imóvel
+                  <ArrowDown aria-hidden="true" className="size-4" />
+                </a>
+              </div>
+
+              <div className="order-1 min-w-0 lg:order-2">
+                <PropertyGallery />
+              </div>
+            </div>
+
+            <div className="mt-10 flex flex-col gap-5 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between lg:mt-12">
+              <div className="flex min-w-0 items-start gap-3">
+                <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+                <div className="min-w-0">
+                  <p className="text-sm font-bold leading-6 text-foreground sm:text-base">
+                    Avenida Atlântica — Copacabana, Rio de Janeiro — RJ
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Uma das localizações mais desejadas da cidade.
+                  </p>
+                </div>
+              </div>
+              <a
+                href="#localizacao"
+                className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full border border-border px-5 text-xs font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                Ver localização
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <PropertyDetails />
+        <LocationSection />
+        <ContactSection />
+      </main>
+
+      <footer className="border-t border-border bg-background">
+        <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-5 py-9 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
+          <a
+            href="#inicio"
+            aria-label="Site Midas — voltar ao início"
+            className="w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            <Brand />
+          </a>
+          <div className="text-xs leading-5 text-muted-foreground md:text-right">
+            <p>© {new Date().getFullYear()} Site Midas. Todos os direitos reservados.</p>
+            <p className="mt-1">Informações e imagens meramente ilustrativas.</p>
+          </div>
+        </div>
+      </footer>
+
+      <a
+        href="https://wa.me/5521971303962?text=Ol%C3%A1%21%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20im%C3%B3vel%20em%20Copacabana."
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Falar sobre o imóvel pelo WhatsApp"
+        className="fixed bottom-5 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-[var(--shadow-elegant)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:bottom-7 sm:right-7"
+      >
+        <MessageCircle aria-hidden="true" className="size-6" />
+      </a>
     </div>
   );
 }

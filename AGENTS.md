@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project structure
+
+- Keep the single-page property composition in `src/routes/index.tsx`; put interactive or long-form sections in `src/components/` so the route stays readable.
+- Handle enquiries in `src/lib/contact.functions.ts` with the server-only client; the browser must never read `contact_submissions` because enquiries are private.
+- Reference property photography and map imagery through `src/assets/*.asset.json` pointers to keep binary media out of the repository.
