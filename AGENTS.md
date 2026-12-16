@@ -36,3 +36,6 @@ use the editor.
 - Reference property photography and map imagery through `src/assets/*.asset.json` pointers to keep binary media out of the repository.
 - Reuse the `offset-frame` CSS pseudo-element for decorative section layers, with responsive offsets inside existing gutters, so decoration never changes layout or causes page overflow.
 - Scroll only the gallery thumbnail container when selection changes, respecting reduced motion, so following a photo never moves the page.
+
+- Keep optional video and virtual-tour sources in `PropertyGallery` props; render only available media, unmount inactive players and preserve the main aspect ratio to avoid autoplay and layout shifts.
+- Use the same 1600 px outer container cap for the header and property sections so their gutters stay aligned.

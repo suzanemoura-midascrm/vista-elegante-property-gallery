@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PropertyGallery } from "@/components/property-gallery";
 
@@ -49,5 +49,42 @@ describe("gallery thumbnail visibility", () => {
       screen.getByRole("button", { name: "Mostrar foto 6: Terraço e vista panorâmica" }),
     ).toHaveAttribute("aria-current", "true");
     expect(scrollBy).toHaveBeenCalledWith({ left: 280, behavior: "instant" });
+  });
+});
+
+describe("available property media", () => {
+  beforeEach(() => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+  });
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  it.each([
+    { props: {}, labels: ["Fotos"] },
+    { props: { videoSrc: "/test-property.mp4" }, labels: ["Fotos", "Vídeo"] },
+    { props: { tourUrl: "about:blank" }, labels: ["Fotos", "Tour virtual"] },
+    { props: { videoSrc: "/test-property.mp4", tourUrl: "about:blank" }, labels: ["Fotos", "Vídeo", "Tour virtual"] },
+  ])("offers only available media: $labels", ({ props, labels }) => {
+    render(<PropertyGallery {...props} />);
+    const selector = within(screen.getByRole("group", { name: "Tipo de mídia" }));
+    expect(selector.getAllByRole("button").map((button) => button.textContent)).toEqual(labels);
+  });
+
+  it("does not autoplay video and only shows thumbnails for photos", () => {
+    const { container } = render(<PropertyGallery videoSrc="/test-property.mp4" tourUrl="about:blank" />);
+    fireEvent.click(screen.getByRole("button", { name: "Vídeo", exact: true }));
+    const video = container.querySelector("video");
+    expect(video).not.toBeNull();
+    expect(video?.autoplay).toBe(false);
+    expect(video?.controls).toBe(true);
+    expect(screen.queryByRole("button", { name: "Mostrar foto 1: Fachada e área externa" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Tour virtual", exact: true }));
+    expect(container.querySelector("video")).toBeNull();
+    expect(screen.getByTitle("Tour virtual do imóvel")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Fotos", exact: true }));
+    expect(screen.queryByTitle("Tour virtual do imóvel")).toBeNull();
+    expect(screen.getByRole("button", { name: "Mostrar foto 1: Fachada e área externa" })).toBeInTheDocument();
   });
 });

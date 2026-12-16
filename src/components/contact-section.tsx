@@ -83,7 +83,7 @@ export function ContactSection() {
       id="contato"
       className="scroll-mt-20 border-t border-border bg-background text-foreground"
     >
-      <div className="mx-auto grid max-w-[1240px] gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20 lg:px-10 lg:py-28">
+      <div className="mx-auto grid max-w-[1600px] gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20 lg:px-10 lg:py-28">
         <div>
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">
             Vamos conversar

@@ -9,3 +9,11 @@
 - [x] Recuperar retângulos deslocados na galeria, no conjunto de contatos e no mapa sem alterar a composição.
 - [x] Ocultar a barra das miniaturas e acompanhar automaticamente a seleção.
 - [x] Conferir navegação, decoração e ausência de rolagem horizontal em desktop, tablet e mobile (1280, 768, 390 e 320 px).
+
+## Ampliação e visualizador de mídias
+
+- [x] Ampliar containers para 1600 px e refinar a proporção inicial e o tratamento das fotos.
+- [x] Preparar visualizador para fotos, vídeo e tour, exibindo somente mídias disponíveis.
+- [x] Organizar 15 características demonstrativas em grid compacto.
+- [ ] Verificar os quatro cenários de mídia e os tamanhos de tela.
+- [ ] Incluir vídeo real e tour virtual: aguardando arquivo e link da proprietária.

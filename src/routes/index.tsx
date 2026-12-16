@@ -16,13 +16,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Cobertura à venda no Condomínio Viver Midas, em Copacabana, Rio de Janeiro. 5 quartos, 3 suítes e 324 m².",
+          "Cobertura à venda no Condomínio Viver Midas, em Copacabana, Rio de Janeiro. 5 quartos e 324 m².",
       },
       { property: "og:title", content: "Cobertura Viver Midas — Copacabana | Site Midas" },
       {
         property: "og:description",
         content:
-          "Cobertura à venda no Condomínio Viver Midas, em Copacabana, Rio de Janeiro. 5 quartos, 3 suítes e 324 m².",
+          "Cobertura à venda no Condomínio Viver Midas, em Copacabana, Rio de Janeiro. 5 quartos e 324 m².",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -37,8 +37,8 @@ function Index() {
       <SiteHeader />
       <main>
         <section id="inicio" className="scroll-mt-20 overflow-hidden">
-          <div className="mx-auto max-w-[1320px] px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16 xl:py-20">
-            <div className="grid items-center gap-10 lg:grid-cols-[minmax(340px,0.78fr)_minmax(0,1.22fr)] lg:gap-12 xl:gap-16">
+          <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
+            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10 xl:gap-12">
               <div className="order-2 lg:order-1">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
                   Cobertura à venda
@@ -83,7 +83,7 @@ function Index() {
               </div>
             </div>
 
-            <div className="mt-10 flex flex-col gap-5 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between lg:mt-12">
+            <div className="mt-8 flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between lg:mt-9">
               <div className="flex min-w-0 items-start gap-3">
                 <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
                 <div className="min-w-0">
@@ -112,7 +112,7 @@ function Index() {
       </main>
 
       <footer className="border-t border-border bg-background">
-        <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-5 py-9 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-6 px-5 py-9 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
           <a
             href="#inicio"
             aria-label="Site Midas — voltar ao início"

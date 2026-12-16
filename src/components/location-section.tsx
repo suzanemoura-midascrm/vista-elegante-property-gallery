@@ -7,7 +7,7 @@ const mapUrl = "https://www.openstreetmap.org/?mlat=-22.970&mlon=-43.185#map=15/
 export function LocationSection() {
   return (
     <section id="localizacao" className="scroll-mt-20 bg-background text-foreground">
-      <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
+      <div className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">

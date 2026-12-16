@@ -1,26 +1,53 @@
-import { Bath, BedDouble, CarFront, Check, Expand, Ruler, ShowerHead } from "lucide-react";
+import {
+  Bath,
+  BedDouble,
+  CarFront,
+  Expand,
+  Ruler,
+  ShowerHead,
+  Waves,
+  UtensilsCrossed,
+  Flame,
+  Snowflake,
+  Sofa,
+  Eye,
+  DoorOpen,
+  WashingMachine,
+  MoveVertical,
+  ShieldCheck,
+} from "lucide-react";
 
 const stats = [
   { icon: BedDouble, value: "5", label: "Quartos" },
-  { icon: Bath, value: "3", label: "Suítes" },
-  { icon: ShowerHead, value: "3", label: "Banheiros" },
-  { icon: CarFront, value: "1", label: "Vaga" },
-  { icon: Ruler, value: "324 m²", label: "Área útil" },
+  { icon: Bath, value: "4", label: "Suítes" },
+  { icon: ShowerHead, value: "6", label: "Banheiros" },
+  { icon: CarFront, value: "3", label: "Vagas" },
+  { icon: Ruler, value: "324 m²", label: "Área privativa" },
   { icon: Expand, value: "324 m²", label: "Área total" },
 ];
 
 const characteristics = [
-  "Ar condicionado",
-  "Área de lazer",
-  "Área pet",
-  "Área externa",
-  "1 vaga de garagem",
+  { icon: BedDouble, label: "5 quartos" },
+  { icon: Bath, label: "4 suítes" },
+  { icon: ShowerHead, label: "6 banheiros" },
+  { icon: CarFront, label: "3 vagas" },
+  { icon: Ruler, label: "324 m² de área privativa" },
+  { icon: Waves, label: "Piscina privativa" },
+  { icon: UtensilsCrossed, label: "Varanda gourmet" },
+  { icon: Flame, label: "Churrasqueira" },
+  { icon: Snowflake, label: "Ar-condicionado" },
+  { icon: Sofa, label: "Mobiliado" },
+  { icon: Eye, label: "Vista para o mar" },
+  { icon: DoorOpen, label: "Closet" },
+  { icon: WashingMachine, label: "Área de serviço" },
+  { icon: MoveVertical, label: "Elevador privativo" },
+  { icon: ShieldCheck, label: "Portaria 24 horas" },
 ];
 
 export function PropertyDetails() {
   return (
     <section id="informacoes" className="scroll-mt-20 bg-aqua-surface text-aqua-surface-foreground">
-      <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
+      <div className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
         <div className="flex flex-col gap-6 border-b border-aqua-border pb-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-aqua-muted">
@@ -46,10 +73,10 @@ export function PropertyDetails() {
           {stats.map(({ icon: Icon, value, label }) => (
             <div
               key={label}
-              className="flex min-h-32 flex-col justify-between rounded-xl border border-aqua-border bg-aqua-card p-4 sm:min-h-36 sm:p-5"
+              className="flex min-h-24 flex-col justify-between rounded-xl border border-aqua-border bg-aqua-card p-4 sm:min-h-28 sm:p-5"
             >
               <Icon aria-hidden="true" className="size-6 text-aqua-icon" strokeWidth={1.6} />
-              <div className="mt-5">
+              <div className="mt-3">
                 <dd className="text-xl font-extrabold tracking-[-0.025em] sm:text-2xl">{value}</dd>
                 <dt className="mt-1 text-xs font-semibold text-aqua-muted sm:text-sm">{label}</dt>
               </div>
@@ -57,13 +84,13 @@ export function PropertyDetails() {
           ))}
         </dl>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_440px]">
           <article className="max-w-[78ch] text-[15px] leading-7 text-aqua-copy sm:text-base sm:leading-8">
             <h3 className="text-xl font-extrabold leading-snug tracking-[-0.02em] text-aqua-surface-foreground sm:text-2xl">
               Raro imóvel em Copacabana: Apartamento de 2 Quartos com Vista para o Mar, Garagem e
               Reforma Recente!
             </h3>
-            <p className="mt-5">
+            <p className="mt-3">
               Explore esta oportunidade única de adquirir um apartamento de 2 quartos em Copacabana,
               um dos bairros mais desejados do Rio de Janeiro. Este imóvel exclusivo combina luxo,
               conveniência e elegância em um local que é um verdadeiro cartão postal da cidade.
@@ -153,16 +180,22 @@ export function PropertyDetails() {
 
           <aside className="h-fit rounded-2xl bg-background p-6 text-foreground shadow-[var(--shadow-soft)] lg:sticky lg:top-28 lg:p-7">
             <h3 className="text-lg font-bold tracking-[-0.02em]">Características</h3>
-            <ul className="mt-6 space-y-4">
-              {characteristics.map((characteristic) => (
+            <p className="mt-2 text-xs leading-5 text-muted-foreground">
+              15 exemplos demonstrativos de características.
+            </p>
+            <ul
+              aria-label="Características demonstrativas do imóvel"
+              className="mt-5 grid grid-cols-2 gap-x-4 gap-y-1 lg:grid-cols-1 xl:grid-cols-2"
+            >
+              {characteristics.map(({ icon: Icon, label }) => (
                 <li
-                  key={characteristic}
-                  className="flex items-center gap-3 text-sm text-muted-foreground"
+                  key={label}
+                  className="flex min-w-0 items-start gap-2.5 border-b border-border/60 py-3 text-sm leading-5 text-muted-foreground"
                 >
-                  <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary">
-                    <Check aria-hidden="true" className="size-3.5" strokeWidth={2.5} />
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary">
+                    <Icon aria-hidden="true" className="size-4" strokeWidth={1.7} />
                   </span>
-                  {characteristic}
+                  <span className="min-w-0 self-center">{label}</span>
                 </li>
               ))}
             </ul>
