@@ -34,3 +34,5 @@ use the editor.
 - Keep the single-page property composition in `src/routes/index.tsx`; put interactive or long-form sections in `src/components/` so the route stays readable.
 - Handle enquiries in `src/lib/contact.functions.ts` with the server-only client; the browser must never read `contact_submissions` because enquiries are private.
 - Reference property photography and map imagery through `src/assets/*.asset.json` pointers to keep binary media out of the repository.
+- Reuse the `offset-frame` CSS pseudo-element for decorative section layers, with responsive offsets inside existing gutters, so decoration never changes layout or causes page overflow.
+- Scroll only the gallery thumbnail container when selection changes, respecting reduced motion, so following a photo never moves the page.

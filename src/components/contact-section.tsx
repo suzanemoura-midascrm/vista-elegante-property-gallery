@@ -95,7 +95,7 @@ export function ContactSection() {
             Fale com a nossa equipe para receber mais informações sobre este imóvel em Copacabana.
           </p>
 
-          <div className="mt-10 space-y-3">
+          <div className="offset-frame mt-10 space-y-3">
             <a
               href="mailto:site@infoideias.com.br"
               className="group flex min-w-0 items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

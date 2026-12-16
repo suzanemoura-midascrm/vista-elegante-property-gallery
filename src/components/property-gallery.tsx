@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, Expand, Images, X } from "lucide-react";
 
@@ -46,6 +46,7 @@ const photos = [
 export function PropertyGallery() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [open, setOpen] = useState(false);
+  const thumbnailsRef = useRef<HTMLDivElement>(null);
   const currentPhoto = photos[currentIndex] ?? photos[0]!;
 
   const showPrevious = useCallback(() => {
@@ -55,6 +56,34 @@ export function PropertyGallery() {
   const showNext = useCallback(() => {
     setCurrentIndex((index) => (index + 1) % photos.length);
   }, []);
+
+  useEffect(() => {
+    const strip = thumbnailsRef.current;
+    if (!strip) return;
+
+    function keepSelectedVisible() {
+      if (!strip) return;
+      const selected = strip.querySelector<HTMLElement>('[aria-current="true"]');
+      if (!selected) return;
+      const viewport = strip.getBoundingClientRect();
+      const thumbnail = selected.getBoundingClientRect();
+      const left = thumbnail.left - viewport.left;
+      const right = thumbnail.right - viewport.right;
+      if (left < 0 || right > 0) {
+        strip.scrollBy({
+          left: left < 0 ? left : right,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        });
+      }
+    }
+
+    keepSelectedVisible();
+    const observer = new ResizeObserver(keepSelectedVisible);
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, [currentIndex]);
 
   useEffect(() => {
     if (!open) return;
@@ -70,7 +99,7 @@ export function PropertyGallery() {
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <div className="min-w-0" aria-label="Galeria de fotos do imóvel">
+      <div className="offset-frame min-w-0" aria-label="Galeria de fotos do imóvel">
         <div className="group relative aspect-[16/11] overflow-hidden rounded-2xl border border-border bg-secondary shadow-[var(--shadow-elegant)]">
           <img
             key={currentPhoto.src}
@@ -125,7 +154,8 @@ export function PropertyGallery() {
 
         <div className="mt-4 flex items-center gap-3">
           <div
-            className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1"
+            ref={thumbnailsRef}
+            className="thumbnail-strip flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1"
             aria-label="Escolher uma foto"
           >
             {photos.map((photo, index) => (

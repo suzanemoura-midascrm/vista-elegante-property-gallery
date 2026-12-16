@@ -83,6 +83,7 @@
   --whatsapp-foreground: oklch(0.98 0.005 145);
   --shadow-elegant: 0 26px 70px -28px oklch(0.06 0.025 233 / 78%);
   --shadow-soft: 0 20px 45px -25px oklch(0.14 0.035 233 / 35%);
+  --offset-frame-color: color-mix(in oklab, var(--primary) 24%, transparent);
 }
 
 .dark {
@@ -116,6 +117,43 @@
   --aqua-icon: oklch(0.43 0.095 195);
   --whatsapp: oklch(0.7 0.18 145);
   --whatsapp-foreground: oklch(0.98 0.005 145);
+}
+
+.offset-frame {
+  position: relative;
+  isolation: isolate;
+  --frame-offset: 10px;
+}
+
+.offset-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-2xl);
+  background: var(--offset-frame-color);
+  transform: translate(var(--frame-offset), var(--frame-offset));
+  pointer-events: none;
+}
+
+.thumbnail-strip {
+  scrollbar-width: none;
+}
+
+.thumbnail-strip::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .offset-frame {
+    --frame-offset: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .offset-frame {
+    --frame-offset: 20px;
+  }
 }
 
 @layer base {
