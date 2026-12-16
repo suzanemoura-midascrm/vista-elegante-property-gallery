@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "b9cc545b-acc6-4a94-9aa0-2af3c2a8271e",
-  "project_id": "15b14d56-563a-4591-a197-32a93e42bf90",
-  "url": "/__l5e/assets-v1/b9cc545b-acc6-4a94-9aa0-2af3c2a8271e/dining-kitchen.webp",
-  "r2_key": "a/v1/15b14d56-563a-4591-a197-32a93e42bf90/b9cc545b-acc6-4a94-9aa0-2af3c2a8271e/dining-kitchen.webp",
-  "original_filename": "dining-kitchen.webp",
-  "size": 172798,
   "content_type": "image/webp",
-  "created_at": "2026-12-16T18:43:26Z"
+  "created_at": "2026-12-16T18:43:26Z",
+  "original_filename": "dining-kitchen.webp",
+  "project_id": "8d9a9fd9-8049-41d0-9f9e-03587e2b6670",
+  "r2_key": "a/v1/8d9a9fd9-8049-41d0-9f9e-03587e2b6670/b9cc545b-acc6-4a94-9aa0-2af3c2a8271e/dining-kitchen.webp",
+  "size": 172798,
+  "url": "/__l5e/assets-v1/b9cc545b-acc6-4a94-9aa0-2af3c2a8271e/dining-kitchen.webp",
+  "version": 1
 }
