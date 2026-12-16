@@ -12,7 +12,7 @@ export function ShareButton() {
 
   async function sharePage() {
     const shareData = {
-      title: "TESTANDO TESTANDO TESTANDO | Site Midas",
+      title: "Cobertura Viver Midas — Copacabana | Site Midas",
       text: "Cobertura à venda em Copacabana, Rio de Janeiro.",
       url: window.location.href,
     };

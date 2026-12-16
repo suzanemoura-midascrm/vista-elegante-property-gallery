@@ -12,13 +12,13 @@ import { SiteHeader } from "@/components/site-header";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "TESTANDO TESTANDO TESTANDO | Site Midas" },
+      { title: "Cobertura Viver Midas — Copacabana | Site Midas" },
       {
         name: "description",
         content:
           "Cobertura à venda no Condomínio Viver Midas, em Copacabana, Rio de Janeiro. 5 quartos, 3 suítes e 324 m².",
       },
-      { property: "og:title", content: "TESTANDO TESTANDO TESTANDO | Site Midas" },
+      { property: "og:title", content: "Cobertura Viver Midas — Copacabana | Site Midas" },
       {
         property: "og:description",
         content:
@@ -41,10 +41,10 @@ function Index() {
             <div className="grid items-center gap-10 lg:grid-cols-[minmax(340px,0.78fr)_minmax(0,1.22fr)] lg:gap-12 xl:gap-16">
               <div className="order-2 lg:order-1">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                  Testando
+                  Cobertura à venda
                 </p>
                 <h1 className="mt-4 max-w-xl text-4xl font-extrabold leading-[1.04] tracking-[-0.05em] text-foreground sm:text-5xl xl:text-[3.35rem]">
-                  TESTANDO TESTANDO TESTANDO
+                  Cobertura Viver Midas — Copacabana
                 </h1>
                 <p className="mt-6 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
                   Cobertura à venda no Lançamento Condomínio Viver Midas em Rio de Janeiro, RJ —

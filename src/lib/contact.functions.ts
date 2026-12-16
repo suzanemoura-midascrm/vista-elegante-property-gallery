@@ -14,7 +14,7 @@ export const submitContact = createServerFn({ method: "POST" })
       phone: data.phone,
       message: data.message,
       contact_preferences: data.contactPreferences,
-      property_name: "TESTANDO TESTANDO TESTANDO",
+      property_name: "Cobertura Viver Midas — Copacabana",
     });
 
     if (error) {
@@ -29,8 +29,8 @@ export const submitContact = createServerFn({ method: "POST" })
     const { notifyOwner } = await import("@lovable.dev/email-js");
     await notifyOwner(
       {
-        subject: "Novo pedido de contato — TESTANDO TESTANDO TESTANDO",
-        text: `Nome: ${data.name}\nE-mail: ${data.email}\nTelefone: ${data.phone}\nContato preferido: ${data.contactPreferences.join(", ")}\nImóvel: TESTANDO TESTANDO TESTANDO\n\nMensagem:\n${data.message}`,
+        subject: "Novo pedido de contato: Cobertura Viver Midas — Copacabana",
+        text: `Nome: ${data.name}\nE-mail: ${data.email}\nTelefone: ${data.phone}\nContato preferido: ${data.contactPreferences.join(", ")}\nImóvel: Cobertura Viver Midas — Copacabana\n\nMensagem:\n${data.message}`,
         replyTo: data.email,
       },
       {
