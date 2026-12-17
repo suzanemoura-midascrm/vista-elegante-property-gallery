@@ -16,4 +16,5 @@
 - [x] Preparar visualizador para fotos, vídeo e tour, exibindo somente mídias disponíveis.
 - [x] Organizar 15 características demonstrativas em grid compacto.
 - [ ] Verificar os quatro cenários de mídia e os tamanhos de tela.
-- [ ] Incluir vídeo real e tour virtual: aguardando arquivo e link da proprietária.
+- [x] Incluir o tour virtual real.
+- [ ] Incluir vídeo real: aguardando arquivo da proprietária.
