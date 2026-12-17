@@ -156,6 +156,31 @@
   }
 }
 
+/* Let larger text grow the opening; only the media adapts to viewport height. */
+@media (min-width: 1024px) {
+  .property-opening-inner {
+    min-height: calc(100svh - 5rem - 1px);
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(1.5rem, 3svh, 2.5rem);
+  }
+
+  .property-opening-grid {
+    flex: 1;
+  }
+
+  .property-media {
+    aspect-ratio: auto;
+    height: clamp(22rem, calc(100svh - 19rem), 45rem);
+  }
+
+  .property-opening-location {
+    padding-right: 5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

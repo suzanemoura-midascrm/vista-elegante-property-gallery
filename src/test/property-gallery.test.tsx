@@ -43,7 +43,9 @@ describe("gallery thumbnail visibility", () => {
     });
     render(<PropertyGallery />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Foto anterior" }));
+    expect(screen.queryByLabelText("Escolher uma foto")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Ver galeria" }));
+    fireEvent.click(screen.getByRole("button", { name: "Foto anterior na tela cheia" }));
 
     expect(
       screen.getByRole("button", { name: "Mostrar foto 6: Terraço e vista panorâmica" }),
@@ -54,7 +56,13 @@ describe("gallery thumbnail visibility", () => {
 
 describe("available property media", () => {
   beforeEach(() => {
-    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
   });
   afterEach(() => {
     cleanup();
@@ -62,11 +70,17 @@ describe("available property media", () => {
   });
 
   it.each([
-    { props: {}, labels: ["Fotos"] },
-    { props: { videoSrc: "/test-property.mp4" }, labels: ["Fotos", "Vídeo"] },
-    { props: { videoEmbedSrc: "https://www.youtube.com/embed/-Da6DDMDuXE?start=22" }, labels: ["Fotos", "Vídeo"] },
-    { props: { tourUrl: "about:blank" }, labels: ["Fotos", "Tour virtual"] },
-    { props: { videoSrc: "/test-property.mp4", tourUrl: "about:blank" }, labels: ["Fotos", "Vídeo", "Tour virtual"] },
+    { props: {}, labels: ["6 fotos"] },
+    { props: { videoSrc: "/test-property.mp4" }, labels: ["6 fotos", "Vídeo"] },
+    {
+      props: { videoEmbedSrc: "https://www.youtube.com/embed/-Da6DDMDuXE?start=22" },
+      labels: ["6 fotos", "Vídeo"],
+    },
+    { props: { tourUrl: "about:blank" }, labels: ["6 fotos", "Tour virtual"] },
+    {
+      props: { videoSrc: "/test-property.mp4", tourUrl: "about:blank" },
+      labels: ["6 fotos", "Vídeo", "Tour virtual"],
+    },
   ])("offers only available media: $labels", ({ props, labels }) => {
     render(<PropertyGallery {...props} />);
     const selector = within(screen.getByRole("group", { name: "Tipo de mídia" }));
@@ -74,29 +88,49 @@ describe("available property media", () => {
   });
 
   it("mounts the YouTube video only when selected and preserves its 22-second start without autoplay", () => {
-    render(<PropertyGallery videoEmbedSrc="https://www.youtube.com/embed/-Da6DDMDuXE?start=22" tourUrl="about:blank" />);
+    render(
+      <PropertyGallery
+        videoEmbedSrc="https://www.youtube.com/embed/-Da6DDMDuXE?start=22"
+        tourUrl="about:blank"
+      />,
+    );
     expect(screen.queryByTitle("Vídeo do imóvel")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /^Vídeo$/ }));
-    expect(screen.getByTitle("Vídeo do imóvel")).toHaveAttribute("src", "https://www.youtube.com/embed/-Da6DDMDuXE?start=22");
-    expect(screen.queryByRole("button", { name: "Mostrar foto 1: Fachada e área externa" })).toBeNull();
+    expect(screen.getByTitle("Vídeo do imóvel")).toHaveAttribute(
+      "src",
+      "https://www.youtube.com/embed/-Da6DDMDuXE?start=22",
+    );
+    expect(
+      screen.queryByRole("button", { name: "Mostrar foto 1: Fachada e área externa" }),
+    ).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /^Tour virtual$/ }));
     expect(screen.queryByTitle("Vídeo do imóvel")).toBeNull();
     expect(screen.getByTitle("Tour virtual do imóvel")).toBeInTheDocument();
   });
 
   it("does not autoplay video and only shows thumbnails for photos", () => {
-    const { container } = render(<PropertyGallery videoSrc="/test-property.mp4" tourUrl="about:blank" />);
+    const { container } = render(
+      <PropertyGallery videoSrc="/test-property.mp4" tourUrl="about:blank" />,
+    );
     fireEvent.click(screen.getByRole("button", { name: /^Vídeo$/ }));
     const video = container.querySelector("video");
     expect(video).not.toBeNull();
     expect(video?.autoplay).toBe(false);
     expect(video?.controls).toBe(true);
-    expect(screen.queryByRole("button", { name: "Mostrar foto 1: Fachada e área externa" })).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "Mostrar foto 1: Fachada e área externa" }),
+    ).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /^Tour virtual$/ }));
     expect(container.querySelector("video")).toBeNull();
     expect(screen.getByTitle("Tour virtual do imóvel")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /^Fotos$/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^6 fotos$/ }));
     expect(screen.queryByTitle("Tour virtual do imóvel")).toBeNull();
-    expect(screen.getByRole("button", { name: "Mostrar foto 1: Fachada e área externa" })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Mostrar foto 1: Fachada e área externa" }),
+    ).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Ver galeria" }));
+    expect(
+      screen.getByRole("button", { name: "Mostrar foto 1: Fachada e área externa" }),
+    ).toBeInTheDocument();
   });
 });

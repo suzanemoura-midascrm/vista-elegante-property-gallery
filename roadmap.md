@@ -18,3 +18,9 @@
 - [x] Verificar os quatro cenários de mídia nos testes e a alternância entre fotos, YouTube e tour em 1280, 768, 390 e 320 px.
 - [x] Incluir o tour virtual real.
 - [x] Incluir o vídeo do YouTube fornecido pela proprietária, começando aos 22 segundos e sem reprodução automática.
+
+## Primeira dobra
+
+- [x] Miniaturas somente na expansão, controles em uma linha e quantidade real de fotos.
+- [x] Decoração limitada à mídia e composição desktop adaptada à viewport.
+- [x] Conferir desktop nas três resoluções solicitadas, tablet, celular e navegação expandida: sete dimensões sem rolagem lateral, localização completa no desktop, conteúdo maior sem corte e 12 testes aprovados.

@@ -40,9 +40,9 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main>
-        <section id="inicio" className="scroll-mt-20 overflow-hidden">
-          <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10 xl:gap-12">
+        <section id="inicio" className="property-opening scroll-mt-20 overflow-hidden">
+          <div className="property-opening-inner mx-auto w-full max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
+            <div className="property-opening-grid grid items-center gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10 xl:gap-12">
               <div className="order-2 lg:order-1">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
                   Cobertura à venda
@@ -87,7 +87,7 @@ function Index() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between lg:mt-9">
+            <div className="property-opening-location mt-8 flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-start gap-3">
                 <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
                 <div className="min-w-0">
