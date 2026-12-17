@@ -15,6 +15,6 @@
 - [x] Ampliar containers para 1600 px e refinar a proporção inicial e o tratamento das fotos.
 - [x] Preparar visualizador para fotos, vídeo e tour, exibindo somente mídias disponíveis.
 - [x] Organizar 15 características demonstrativas em grid compacto.
-- [ ] Verificar os quatro cenários de mídia e os tamanhos de tela.
+- [x] Verificar os quatro cenários de mídia nos testes e a alternância entre fotos, YouTube e tour em 1280, 768, 390 e 320 px.
 - [x] Incluir o tour virtual real.
-- [ ] Incluir vídeo real: aguardando arquivo da proprietária.
+- [x] Incluir o vídeo do YouTube fornecido pela proprietária, começando aos 22 segundos e sem reprodução automática.

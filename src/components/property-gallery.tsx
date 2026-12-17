@@ -47,14 +47,15 @@ type MediaKind = "photos" | "video" | "tour";
 
 type PropertyGalleryProps = {
   videoSrc?: string;
+  videoEmbedSrc?: string;
   tourUrl?: string;
 };
 
-export function PropertyGallery({ videoSrc, tourUrl }: PropertyGalleryProps = {}) {
+export function PropertyGallery({ videoSrc, videoEmbedSrc, tourUrl }: PropertyGalleryProps = {}) {
   const [media, setMedia] = useState<MediaKind>("photos");
   const availableMedia = [
     { id: "photos" as const, label: "Fotos", icon: Images },
-    ...(videoSrc ? [{ id: "video" as const, label: "Vídeo", icon: Video }] : []),
+    ...(videoSrc || videoEmbedSrc ? [{ id: "video" as const, label: "Vídeo", icon: Video }] : []),
     ...(tourUrl ? [{ id: "tour" as const, label: "Tour virtual", icon: View }] : []),
   ];
   const activeMedia = availableMedia.some((item) => item.id === media) ? media : "photos";
@@ -168,6 +169,17 @@ export function PropertyGallery({ videoSrc, tourUrl }: PropertyGalleryProps = {}
                 </div>
               </div>
             </>
+          ) : activeMedia === "video" && videoEmbedSrc ? (
+            <iframe
+              key={videoEmbedSrc}
+              title="Vídeo do imóvel"
+              src={videoEmbedSrc}
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="size-full border-0"
+            />
           ) : activeMedia === "video" && videoSrc ? (
             <video
               key={videoSrc}

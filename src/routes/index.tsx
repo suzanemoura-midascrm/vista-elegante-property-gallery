@@ -9,6 +9,7 @@ import { PropertyGallery } from "@/components/property-gallery";
 
 const propertyTourUrl =
   "https://midas360.imb.br/visita_virtual/visita.php?i=MTU0MA&b=MjY1NQ&t=b77f5dfd3a2bbb60e359bd3dc3f1cd64";
+const propertyVideoEmbedSrc = "https://www.youtube.com/embed/-Da6DDMDuXE?start=22";
 import { ShareButton } from "@/components/share-button";
 import { SiteHeader } from "@/components/site-header";
 
@@ -82,7 +83,7 @@ function Index() {
               </div>
 
               <div className="order-1 min-w-0 lg:order-2">
-                <PropertyGallery tourUrl={propertyTourUrl} />
+                <PropertyGallery videoEmbedSrc={propertyVideoEmbedSrc} tourUrl={propertyTourUrl} />
               </div>
             </div>
 
