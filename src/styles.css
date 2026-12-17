@@ -171,7 +171,7 @@
 
   .property-media {
     aspect-ratio: auto;
-    height: clamp(22rem, calc(100svh - 19rem), 45rem);
+    height: clamp(22rem, calc(100svh - 20rem), 45rem);
   }
 
   .property-opening-location {

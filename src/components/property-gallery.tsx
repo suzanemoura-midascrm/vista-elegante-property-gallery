@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ChevronLeft, ChevronRight, Expand, Images, Video, View, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  Images,
+  Video,
+  View,
+  X,
+} from "lucide-react";
 
 import exteriorPool from "@/assets/exterior-pool.webp.asset.json";
 import livingRoom from "@/assets/living-room.webp.asset.json";
@@ -205,7 +214,7 @@ export function PropertyGallery({ videoSrc, videoEmbedSrc, tourUrl }: PropertyGa
             ) : null}
           </div>
         </div>
-        <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex sm:justify-between">
+        <div className="mt-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex sm:justify-between">
           <div
             role="group"
             aria-label="Tipo de mídia"
@@ -233,10 +242,10 @@ export function PropertyGallery({ videoSrc, videoEmbedSrc, tourUrl }: PropertyGa
           <Dialog.Trigger asChild>
             <button
               type="button"
-              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-border whitespace-nowrap px-2 text-[11px] sm:px-4 sm:text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-sm whitespace-nowrap px-1 text-[11px] sm:gap-2 sm:px-2 sm:text-xs font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <Images aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
               Ver galeria
+              <ArrowUpRight aria-hidden="true" className="size-3 shrink-0 sm:size-4" />
             </button>
           </Dialog.Trigger>
         </div>
